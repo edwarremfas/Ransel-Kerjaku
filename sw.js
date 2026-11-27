@@ -1,4 +1,4 @@
-const CACHE = 'ransel-kerjaku-v6';
+const CACHE = 'ransel-kerjaku-v7';
 const ASSETS = ['./', './index.html', './kolase.html', './qr.html', './algodoc.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './team-mask.webp', './ikon.webp', './qris.jpg'];
 // Pustaka CDN ikut disimpan sejak instal supaya Pembuat QR jalan offline dan tidak menunggu unduhan
 const CDN = [

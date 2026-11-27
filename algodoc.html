@@ -48,6 +48,7 @@ small{color:var(--mu)}
 .sg button{padding:0 6px;background:none;color:#d33;font-size:18px}
 textarea{width:100%;min-height:140px}
 .tab{padding:8px 14px}
+#edit.lock #tabRow,#edit.lock #markSw,#edit.lock #rotL,#edit.lock #rotR{display:none!important}
 #edit>.row:nth-of-type(2){overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
 #edit>.row:nth-of-type(2) .tab{white-space:nowrap}
 hr{margin:14px 0}
@@ -180,6 +181,13 @@ label.btn.sec:has(#file){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     <input type="text" id="m2n" placeholder="Nama perwakilan pihak kedua">
     <input type="text" id="m2j" value="Kepala Sekolah" placeholder="Jabatan pihak kedua">
     <input type="text" id="mNo" placeholder="Nomor MoU (opsional)">
+    <label class="chk w"><input type="checkbox" id="mKetOn"> Tambah kolom tanda tangan <b>Mengetahui</b></label>
+    <input type="text" id="m3n" class="hide" placeholder="Nama yang mengetahui">
+    <input type="text" id="m3j" class="hide" placeholder="Jabatan yang mengetahui">
+    <label class="chk w"><input type="checkbox" id="mSetOn"> Tambah kolom tanda tangan <b>Menyetujui</b></label>
+    <input type="text" id="m4n" class="hide" placeholder="Nama yang menyetujui">
+    <input type="text" id="m4j" class="hide" placeholder="Jabatan yang menyetujui">
+    <small class="w">Pihak pertama dan kedua selalu ada. Centang untuk menambah Mengetahui / Menyetujui (maksimal 4 kolom).</small>
     <div class="w" id="pList"></div>
     <div class="w row"><button class="sec" id="pAdd">+ Tambah pasal</button><button class="sec" id="pRst">Kembalikan pasal bawaan</button></div>
   </div>
@@ -195,7 +203,7 @@ label.btn.sec:has(#file){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     <input type="text" class="w" id="sKe" value="sosialisasi layanan dan literasi digital kepada siswa dan guru" placeholder="Keperluan kunjungan">
   </div>
   <div class="fg"><input type="text" id="gKota" value="Jakarta" placeholder="Kota"><input type="date" id="gTgl" title="Tanggal dokumen"></div>
-  <small>Hasil bisa diedit lewat tanda tangan/teks lalu disimpan sebagai PDF. Kolom kosong diisi titik-titik. Periksa isi dengan bagian hukum/legal sebelum dipakai resmi.</small>
+  <small>Halaman hasil hanya bisa ditandatangani atau dihapus; untuk mengubah isi, buka lagi lewat tombol Edit. Setelah itu simpan sebagai PDF. Kolom kosong diisi titik-titik. Periksa isi dengan bagian hukum/legal sebelum dipakai resmi.</small>
 
     </div>
     <div class="mf"><button id="gMk">✔ Submit</button><button class="sec" id="gDoc">Unduh Word</button></div>
@@ -212,7 +220,8 @@ label.btn.sec:has(#file){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 
 <section class="card hide" id="edit">
   <canvas id="view"></canvas>
-  <div class="row">
+  <small id="lockNote" class="hide">Halaman MoU/surat: hanya bisa tanda tangan dan hapus halaman. Untuk mengubah isi, pakai tombol Edit di kartu Dokumen resmi.</small>
+  <div class="row" id="tabRow">
     <button class="sec tab" data-m="filter">Filter</button>
     <button class="sec tab" data-m="crop">Potong</button>
     <button class="sec tab" data-m="mark">Tandai</button>
@@ -446,6 +455,7 @@ function addImage(img){
 function select(i){cur=i;selAnn=-1;sync();draw();thumbs()}
 function sync(){
   const p=pages[cur];$('#edit').classList.toggle('hide',!p);if(!p)return;
+  const lk=!!p.gen;$('#edit').classList.toggle('lock',lk);$('#lockNote').classList.toggle('hide',!lk);if(lk&&mode!=='sig')setMode('sig');
   $('#br').value=p.br;$('#co').value=p.co;
   document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===p.f));
   syncAnn();
@@ -658,7 +668,7 @@ const tx=async(mode,fn)=>{const d=await DB();return new Promise((res,rej)=>{cons
 async function saveDoc(){
   if(!pages.length)return;docId=docId||Date.now();
   const doc={id:docId,name:name(),date:Date.now(),wm:{t:$('#wmT').value,o:$('#wmO').value},
-    pages:pages.map(p=>({base:p.base.toDataURL('image/jpeg',.9),f:p.f,br:p.br,co:p.co,quad:p.quad,ann:p.ann.map(a=>a.type==='sig'?{...a,img:a.img.toDataURL('image/png')}:a)}))};
+    pages:pages.map(p=>({base:p.base.toDataURL('image/jpeg',.9),f:p.f,br:p.br,co:p.co,quad:p.quad,gen:p.gen||'',ann:p.ann.map(a=>a.type==='sig'?{...a,img:a.img.toDataURL('image/png')}:a)}))};
   try{await tx('readwrite',s=>s.put(doc));$('#msg').textContent='Tersimpan di perangkat ini: '+doc.name;lib()}catch(e){alert('Gagal menyimpan: '+e.message)}
 }
 $('#bSaveDoc').onclick=saveDoc;
@@ -674,6 +684,8 @@ async function openDoc(d){
     for(const a of sp.ann)ann.push(a.type==='sig'?{...a,img:toCanvas(await loadImg(a.img))}:a);
     pages.push({...sp,base,ann,_c:{}});
   }
+  for(const k in gGen)delete gGen[k];gLast=null;pages.forEach(p=>{if(p.gen){(gGen[p.gen]=gGen[p.gen]||[]).push(p);gLast=p.gen}});
+  if(gLast){const eb=$('#gEdit');eb.textContent=gLast==='1'?'✏️ Edit MoU':'✏️ Edit Surat';eb.classList.remove('hide')}
   docId=d.id;$('#dname').value=d.name;$('#wmT').value=d.wm.t;$('#wmO').value=d.wm.o;cur=0;setMode('filter');thumbs();scrollTo({top:0,behavior:'smooth'});
 }
 async function lib(){
@@ -760,6 +772,12 @@ const fd=(v,o)=>v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',o||{day:'nu
 const gv=id=>$('#'+id).value.trim()||'………………';
 $('#gTgl').value=$('#sTglK').value=new Date().toISOString().slice(0,10);
 $('#gT').onchange=()=>{$('#g1').classList.toggle('hide',$('#gT').value!=='1');$('#g2').classList.toggle('hide',$('#gT').value!=='2')};
+function sigCols(a,b){
+  const c=[['PIHAK PERTAMA',a,'','','','('+gv('m1n')+')',gv('m1j')],['PIHAK KEDUA',b,'','','','('+gv('m2n')+')',gv('m2j')]];
+  if($('#mKetOn').checked)c.push(['MENGETAHUI','','','','','('+gv('m3n')+')',gv('m3j')]);
+  if($('#mSetOn').checked)c.push(['MENYETUJUI','','','','','('+gv('m4n')+')',gv('m4j')]);
+  return c;
+}
 function gen(){
   const kota=gv('gKota'),tg=$('#gTgl').value;
   if($('#gT').value==='1'){
@@ -770,7 +788,7 @@ function gen(){
     ['p','2. '+gv('m2n')+', '+gv('m2j')+' '+b+', dalam hal ini bertindak untuk dan atas nama '+b+', selanjutnya disebut PIHAK KEDUA.',40],['sp'],
     ['p','PIHAK PERTAMA dan PIHAK KEDUA secara bersama-sama disebut PARA PIHAK, dan sepakat membuat Nota Kesepahaman ini dengan ketentuan sebagai berikut:'],['sp'],
     ...pasalBlocks(),['sp'],
-    ['sig',['PIHAK PERTAMA',a,'','','','('+gv('m1n')+')',gv('m1j')],['PIHAK KEDUA',b,'','','','('+gv('m2n')+')',gv('m2j')]]];
+    ['sig',sigCols(a,b)]];
   }
   const sk=gv('sSek'),al=$('#sAl').value.trim();
   return [['r',kota+', '+fd(tg)],['sp'],['p','Nomor      : '+($('#sNo').value.trim()||'-')],['p','Lampiran : -'],['p','Hal            : Permohonan Izin Kunjungan'],['sp'],
@@ -779,7 +797,7 @@ function gen(){
   ['p','Adapun rencana pelaksanaan kunjungan tersebut adalah sebagai berikut:'],['sp'],
   ['p','Hari/Tanggal : '+fd($('#sTglK').value,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),40],['p','Waktu             : '+gv('sJam'),40],['p','Tempat           : '+sk,40],['p','Acara              : '+gv('sKe'),40],['sp'],
   ['p','Demikian surat permohonan ini kami sampaikan. Besar harapan kami atas kesediaan Bapak/Ibu untuk menerima kunjungan kami. Atas perhatian dan kerja samanya, kami ucapkan terima kasih.'],['sp'],['sp'],
-  ['sig',[],['Hormat kami,','PT Telekomunikasi Selular','','','','('+gv('sPeng')+')',gv('sJab')]]];
+  ['sig',[[],['Hormat kami,','PT Telekomunikasi Selular','','','','('+gv('sPeng')+')',gv('sJab')]]]];
 }
 function layoutDoc(bl){
   const W=1240,H=1754,M=150,LH=40,out=[];let c,x,y;
@@ -787,7 +805,22 @@ function layoutDoc(bl){
   const wrap=(t,w)=>{const ls=[];let l='';t.split(' ').forEach(v=>{const n=l?l+' '+v:v;if(x.measureText(n).width>w&&l){ls.push(l);l=v}else l=n});ls.push(l);return ls};
   bl.forEach(([k,t,a])=>{
     if(k==='sp'){y+=LH/2;return}
-    if(k==='sig'){const L=t,R=a,n=Math.max(L.length,R.length);if(y+n*LH>H-M)np();x.font='26px Georgia,serif';x.textAlign='left';for(let i=0;i<n;i++){if(L[i])x.fillText(L[i],M,y+i*LH);if(R[i])x.fillText(R[i],W/2+60,y+i*LH)}y+=n*LH;return}
+    if(k==='sig'){
+      const F='26px Georgia,serif',rows=[];for(let i=0;i<t.length;i+=2)rows.push(t.slice(i,i+2));
+      x.font=F;
+      const pl=rows.map(r=>{
+        const one=r.length===1,w=one?[W-2*M]:[470,410],xs=one?[W/2]:[M,W/2+60];
+        const L=r.map((c,j)=>c.map(s=>wrap(s,w[j]))),m=Math.max(...L.map(c=>c.length));
+        const hs=[];for(let i=0;i<m;i++)hs.push(Math.max(...L.map(c=>(c[i]||['']).length)));
+        return {one,xs,L,m,hs,h:hs.reduce((u,v)=>u+v,0)*LH+LH/2};
+      });
+      if(y+pl.reduce((u,p)=>u+p.h,0)>H-M){np();x.font=F}
+      pl.forEach(p=>{
+        x.textAlign=p.one?'center':'left';
+        for(let i=0;i<p.m;i++){p.L.forEach((c,j)=>(c[i]||[]).forEach((s,k)=>{if(s)x.fillText(s,p.xs[j],y+k*LH)}));y+=p.hs[i]*LH}
+        y+=LH/2;
+      });
+      return}
     const f=(k==='t'?'bold 34px':k==='b'?'bold 26px':'26px')+' Georgia,serif',al=(k==='c'||k==='t'||k==='b')?'center':k==='r'?'right':'left',ind=(k==='p'&&a)||0;
     x.font=f;wrap(t,W-2*M-ind).forEach(l=>{if(y+LH>H-M){np();x.font=f}x.textAlign=al;x.fillText(l,al==='center'?W/2:al==='right'?W-M:M+ind,y);y+=LH});
   });
@@ -797,7 +830,7 @@ const gGen={};let gLast=null;
 const openG=()=>{$('#gModal').classList.remove('hide');document.body.style.overflow='hidden'};
 const closeG=()=>{$('#gModal').classList.add('hide');document.body.style.overflow=''};
 $('#gMk').onclick=()=>{
-  const t=$('#gT').value,np=layoutDoc(gen()).map(c=>({base:toCanvas(c),f:$('#gF').value,br:0,co:0,quad:FULL(),ann:[],_c:{}}));
+  const t=$('#gT').value,np=layoutDoc(gen()).map(c=>({base:toCanvas(c),f:$('#gF').value,br:0,co:0,quad:FULL(),ann:[],_c:{},gen:t}));
   let at=pages.length;
   if(gGen[t]){const i=pages.indexOf(gGen[t][0]);if(i>=0){at=i;gGen[t].forEach(p=>{const j=pages.indexOf(p);if(j>=0)pages.splice(j,1)})}}
   pages.splice(at,0,...np);gGen[t]=np;gLast=t;cur=at;
@@ -814,7 +847,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeG()});
 $('#gDoc').onclick=()=>{
   const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),h=gen().map(([k,t,a])=>{
     if(k==='sp')return'<p>&nbsp;</p>';
-    if(k==='sig')return'<table width="100%"><tr><td width="50%" valign="top">'+t.map(e).join('<br>')+'</td><td valign="top">'+a.map(e).join('<br>')+'</td></tr></table>';
+    if(k==='sig'){const rows=[];for(let i=0;i<t.length;i+=2)rows.push(t.slice(i,i+2));return rows.map(r=>'<table width="100%"><tr>'+r.map(c=>'<td width="'+(r.length===1?'100':'50')+'%" valign="top"'+(r.length===1?' align="center"':'')+'>'+c.map(e).join('<br>')+'</td>').join('')+'</tr></table><p>&nbsp;</p>').join('')}
     const st=k==='t'?'<h2 align="center">'+e(t)+'</h2>':k==='b'?'<p align="center"><b>'+e(t)+'</b></p>':k==='c'?'<p align="center">'+e(t)+'</p>':k==='r'?'<p align="right">'+e(t)+'</p>':'<p style="margin-left:'+((a||0)*.5)+'pt;text-align:justify">'+e(t).replace(/ {2,}/g,m=>'&nbsp;'.repeat(m.length))+'</p>';
     return st}).join('');
   save(URL.createObjectURL(new Blob(['<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"></head><body style="font-family:Times New Roman;font-size:12pt">'+h+'</body></html>'],{type:'application/msword'})),($('#gT').value==='1'?'MoU':'Surat-Kunjungan')+'.doc');
@@ -822,14 +855,9 @@ $('#gDoc').onclick=()=>{
 
 /* ---------- Pasal MoU ---------- */
 const PAS0=[
-['Maksud dan Tujuan','Nota Kesepahaman ini dibuat sebagai dasar kerja sama PARA PIHAK dalam rangka meningkatkan sinergi dan kolaborasi di bidang pendidikan dan pemanfaatan teknologi digital.'],
-['Ruang Lingkup','Ruang lingkup kerja sama meliputi sosialisasi dan literasi digital, pemanfaatan layanan dan teknologi digital untuk pembelajaran, serta kegiatan pengembangan kapasitas siswa dan tenaga pendidik.'],
-['Hak dan Kewajiban','Hak dan kewajiban masing-masing pihak serta teknis pelaksanaan akan diatur lebih lanjut dalam perjanjian kerja sama atau dokumen pelaksanaan tersendiri yang disepakati PARA PIHAK.'],
-['Jangka Waktu','Nota Kesepahaman ini berlaku selama 1 (satu) tahun sejak ditandatangani dan dapat diperpanjang atas kesepakatan tertulis PARA PIHAK.'],
-['Kerahasiaan','PARA PIHAK wajib menjaga kerahasiaan informasi yang diperoleh selama kerja sama ini, kecuali ditentukan lain oleh peraturan perundang-undangan.'],
-['Perubahan dan Pengakhiran','Perubahan dilakukan secara tertulis atas persetujuan PARA PIHAK. Masing-masing pihak dapat mengakhiri kerja sama dengan pemberitahuan tertulis paling lambat 30 (tiga puluh) hari sebelumnya.'],
-['Penyelesaian Perselisihan','Setiap perselisihan yang timbul akan diselesaikan secara musyawarah untuk mufakat.'],
-['Penutup','Nota Kesepahaman ini dibuat dalam rangkap 2 (dua) bermeterai cukup, masing-masing mempunyai kekuatan hukum yang sama, dan berlaku sejak tanggal ditandatangani.']];
+['Maksud dan Tujuan','Nota Kesepahaman ini dibuat sebagai dasar kerja sama PARA PIHAK dalam rangka meningkatkan sinergi dan kolaborasi di bidang pendidikan dan pemanfaatan teknologi digital, dengan tujuan memberikan manfaat yang saling menguntungkan bagi PARA PIHAK.'],
+['Manfaat dan Kewajiban','Manfaat yang diperoleh: PIHAK PERTAMA memperoleh kesempatan memperkenalkan layanan dan literasi digital kepada siswa dan tenaga pendidik, sedangkan PIHAK KEDUA memperoleh dukungan sosialisasi, layanan, dan peningkatan kapasitas digital bagi siswa dan tenaga pendidik.\nKewajiban: PIHAK PERTAMA melaksanakan kegiatan sosialisasi dan pendampingan sesuai kesepakatan, sedangkan PIHAK KEDUA menyediakan waktu, tempat, peserta, dan informasi yang diperlukan untuk pelaksanaan kegiatan.'],
+['Penutup','Nota Kesepahaman ini disetujui oleh PARA PIHAK yang sama-sama mengetahui dan memahami konsekuensi apabila terjadi penyimpangan dari kesepakatan ini. Nota Kesepahaman ini dibuat dalam rangkap 2 (dua) bermeterai cukup, masing-masing mempunyai kekuatan hukum yang sama, dan berlaku sejak tanggal ditandatangani.']];
 const numP=()=>document.querySelectorAll('#pList .pas .pn').forEach((e,k)=>e.textContent='Pasal '+(k+1));
 function addPasal(t='',i=''){
   const d=document.createElement('div');d.className='pas';
@@ -852,9 +880,11 @@ function pasalBlocks(){
 $('#pAdd').onclick=()=>{addPasal();const l=document.querySelectorAll('#pList .pt');l[l.length-1].focus()};
 $('#pRst').onclick=resetPasal;
 resetPasal();
-const GK=['gKota','m1','m1n','m1j','m2j','sPeng','sJab','sKe'];
-const gSave=()=>{try{const o={};GK.forEach(k=>o[k]=$('#'+k).value);o.pas=[...document.querySelectorAll('#pList .pas')].map(d=>[d.querySelector('.pt').value,d.querySelector('.pi').value]);localStorage.setItem('algodoc_form',JSON.stringify(o))}catch(e){}};
-(()=>{try{const o=JSON.parse(localStorage.getItem('algodoc_form')||'null');if(!o)return;GK.forEach(k=>{if(o[k]!=null)$('#'+k).value=o[k]});if(o.pas&&o.pas.length){$('#pList').innerHTML='';o.pas.forEach(([t,i])=>addPasal(t,i))}}catch(e){}})();
+const syncSig=()=>{[['mKetOn','m3n','m3j'],['mSetOn','m4n','m4j']].forEach(([c,a,b])=>{const on=$('#'+c).checked;$('#'+a).classList.toggle('hide',!on);$('#'+b).classList.toggle('hide',!on)})};
+$('#mKetOn').onchange=$('#mSetOn').onchange=syncSig;
+const GK=['gKota','m1','m1n','m1j','m2j','m3n','m3j','m4n','m4j','sPeng','sJab','sKe'];
+const gSave=()=>{try{const o={};GK.forEach(k=>o[k]=$('#'+k).value);o.v=2;o.ket=$('#mKetOn').checked;o.set=$('#mSetOn').checked;o.pas=[...document.querySelectorAll('#pList .pas')].map(d=>[d.querySelector('.pt').value,d.querySelector('.pi').value]);localStorage.setItem('algodoc_form',JSON.stringify(o))}catch(e){}};
+(()=>{try{const o=JSON.parse(localStorage.getItem('algodoc_form')||'null');if(!o)return;GK.forEach(k=>{if(o[k]!=null)$('#'+k).value=o[k]});$('#mKetOn').checked=!!o.ket;$('#mSetOn').checked=!!o.set;syncSig();if(o.v===2&&o.pas&&o.pas.length){$('#pList').innerHTML='';o.pas.forEach(([t,i])=>addPasal(t,i))}}catch(e){}})();
 
 /* ---------- PWA ---------- */
 </script>
