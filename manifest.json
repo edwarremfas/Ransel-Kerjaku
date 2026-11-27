@@ -1,0 +1,16 @@
+{
+  "name": "Ransel Kerjaku",
+  "short_name": "Ransel Kerjaku",
+  "description": "Kolase, edit foto, pembuat QR, dan pemindai dokumen dalam satu ransel.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04061a",
+  "theme_color": "#c8102e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
