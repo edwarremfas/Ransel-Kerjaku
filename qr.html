@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR ANJAY GAMPANG</title>
+<meta name="theme-color" content="#050506">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+
+:root{--i-barcode:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h2v16H4zM8 4h1v16H8zM11 4h2v16h-2zM15 4h1v16h-1zM18 4h2v16h-2z'/%3E%3C/svg%3E");--i-list:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h3v3H3zM8 6.5h13v2H8zM3 10.5h3v3H3zM8 11h13v2H8zM3 15h3v3H3zM8 15.5h13v2H8z'/%3E%3C/svg%3E");--i-play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l16 9-16 9z'/%3E%3C/svg%3E");--i-wrench:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.7 6.3a4 4 0 00-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 005.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z'/%3E%3C/svg%3E");--i-file:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M6 2h8l5 5v15H6V2zm7 1.5V8h4.5L13 3.5z'/%3E%3C/svg%3E");--i-gear:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 8a4 4 0 100 8 4 4 0 000-8zM11 2h2l.5 2.4 1.7.7 2-1.4 1.4 1.4-1.4 2 .7 1.7L22 11v2l-2.4.5-.7 1.7 1.4 2-1.4 1.4-2-1.4-1.7.7L13 22h-2l-.5-2.4-1.7-.7-2 1.4-1.4-1.4 1.4-2-.7-1.7L2 13v-2l2.4-.5.7-1.7-1.4-2 1.4-1.4 2 1.4 1.7-.7z'/%3E%3C/svg%3E");--i-box:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 3h18v5H3zM4.5 9.5h15V21h-15zM9.5 12.5v2h5v-2z'/%3E%3C/svg%3E");--i-pencil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.2V21h3.8L18 9.8 14.2 6zM20.7 7a1 1 0 000-1.4l-2.3-2.3a1 1 0 00-1.4 0l-1.8 1.8L19 8.8z'/%3E%3C/svg%3E");--i-stack:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E");--i-link:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h3v3h-3zM18 18h3v3h-3z'/%3E%3C/svg%3E");--i-cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 3.5L12 10l6.5-6.5 2 2L14 12l6.5 6.5-2 2L12 14l-6.5 6.5-2-2L10 12 3.5 5.5z'/%3E%3C/svg%3E");--i-eye:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 5C6 5 2.5 10 2 12c.5 2 4 7 10 7s9.5-5 10-7c-.5-2-4-7-10-7zm0 3a4 4 0 110 8 4 4 0 010-8zm0 2a2 2 0 100 4 2 2 0 000-4z'/%3E%3C/svg%3E");--i-down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 3h2v9l3-3 1.4 1.4L12 16l-5.4-5.6L8 9l3 3zM4 18h16v3H4z'/%3E%3C/svg%3E");--i-qr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h3v3h-3zM18 18h3v3h-3z'/%3E%3C/svg%3E");--i-pdf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M6 2h8l5 5v15H6V2zm7 1.5V8h4.5L13 3.5zM8 14h8v1.6H8zM8 17.5h8V19H8z'/%3E%3C/svg%3E");--i-clock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10 2h4v2h-4zM12 5a8.5 8.5 0 100 17 8.5 8.5 0 000-17zm-1 3h2v5h-2zM19 6l1.5-1.5 1 1L20 7z'/%3E%3C/svg%3E");
+--bg:#050506;--card:#0e0e10;--card2:#141416;--ink:#f4f4f6;--mute:#a5a5ad;--line:#2b2b31;--field:#0a0a0c;--acc:#ff2d2d;--acc2:#c40d16;--acc-ink:#fff;--err:#ff6b63;--glow:rgba(255,40,40,.45);--qrbg:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-theme="light"]){--bg:#fff3f3;--card:#fff;--card2:#fff;--ink:#1a0c0d;--mute:#6d5a5c;--line:#efc9cc;--field:#fff8f8;--acc:#d5121c;--acc2:#a30a12;--err:#b3261e;--glow:rgba(213,18,28,.25)}}
+:root[data-theme="light"]{--bg:#fff3f3;--card:#fff;--card2:#fff;--ink:#1a0c0d;--mute:#6d5a5c;--line:#efc9cc;--field:#fff8f8;--acc:#d5121c;--acc2:#a30a12;--err:#b3261e;--glow:rgba(213,18,28,.25)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+background:
+ radial-gradient(120% 40% at 100% 0%,var(--glow),transparent 60%),
+ radial-gradient(90% 30% at 0% 100%,var(--glow),transparent 65%),
+ linear-gradient(115deg,transparent 40%,rgba(255,30,30,.10) 46%,transparent 52%),
+ var(--bg);background-attachment:fixed}
+main{max-width:640px;margin:0 auto;padding:0 14px 28px}
+.hero{display:flex;align-items:center;gap:14px;padding:18px 4px 14px;position:relative}
+.hero .team{width:128px;height:134px;flex:none;object-fit:cover;object-position:top;
+-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 48%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 48%,#000 55%,transparent 100%)}
+.hero .sep{align-self:stretch;width:2px;margin:8px 0;background:linear-gradient(transparent,var(--acc),transparent);opacity:.8}
+.brand{flex:1;min-width:0}
+.brand h2{margin:0;font-size:clamp(2rem,9vw,2.9rem);line-height:.98;font-weight:800;font-style:italic;letter-spacing:-.5px;color:#fff}
+.brand h2 span{display:block;color:var(--acc);text-shadow:0 0 22px var(--glow)}
+:root[data-theme="light"] .brand h2{color:#1a0c0d}
+.brand p{margin:8px 0 0;font-size:.82rem;font-style:italic;color:var(--ink)}
+.card{background:linear-gradient(160deg,var(--card2),var(--card) 55%);border:1.5px solid var(--acc2);border-radius:22px;padding:16px 14px 14px;margin-bottom:14px;
+box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 0 26px -6px var(--glow)}
+.card-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.logo{width:56px;height:56px;flex:none;border-radius:14px;background:linear-gradient(145deg,#ff3b3b,var(--acc2));display:grid;place-items:center;box-shadow:0 4px 14px var(--glow)}
+.logo i{width:34px;height:34px;background:#fff;-webkit-mask:var(--i-qr) center/contain no-repeat;mask:var(--i-qr) center/contain no-repeat}
+h1{font-size:1.45rem;margin:0 0 2px;line-height:1.15;font-weight:700}
+p.sub{margin:0;color:var(--mute);font-size:.86rem;line-height:1.35}
+label{display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 6px;font-size:.95rem}
+label.ic::before{content:"";width:24px;height:24px;flex:none;background:var(--acc);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.f{margin-bottom:12px}
+input,select{width:100%;padding:12px 14px;font:inherit;font-size:1rem;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;
+box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+#dari,#sampai{font-size:.88rem;padding:12px 8px;letter-spacing:-.2px}
+input{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f4f6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px}
+:root[data-theme="light"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a0c0d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+input::placeholder{color:var(--mute)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:.8rem;color:var(--mute);margin-top:6px;display:flex;gap:6px;align-items:flex-start}
+.hint.i::before{content:"i";flex:none;width:15px;height:15px;margin-top:1px;border:1.5px solid var(--mute);border-radius:50%;font:700 .6rem/12px system-ui;text-align:center;font-style:normal}
+button{width:100%;padding:13px;font:inherit;font-weight:600;border:0;border-radius:999px;background:var(--acc);color:var(--acc-ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.sec{display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:9px 6px;font-size:.85rem;font-weight:500}
+.sec::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.err{color:var(--err);font-weight:600;margin-top:10px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;margin:2px 0 12px;cursor:pointer}
+.chk input{-webkit-appearance:none;appearance:none;width:26px;height:26px;padding:0;flex:none;border-radius:7px;background:var(--field);border:1.5px solid var(--acc);display:grid;place-items:center;cursor:pointer}
+.chk input:checked{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/20px no-repeat}
+.pv{display:flex;gap:14px;align-items:stretch}
+#qr{width:128px;height:128px;flex:none;background:var(--qrbg);padding:7px;border-radius:12px;align-self:flex-start}
+#qr svg{width:100%;height:100%;display:block}
+.pv .sep{width:2px;flex:none;background:linear-gradient(transparent,var(--acc),transparent);opacity:.75}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px;overflow-wrap:anywhere}
+.r{display:flex;gap:9px;align-items:flex-start;min-width:0}
+.r .ico{width:22px;height:22px;flex:none;margin-top:3px;background:var(--acc);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.r small{display:block;font-size:.72rem;color:var(--mute);line-height:1.2}
+.r b{font-weight:600;font-size:.82rem;line-height:1.25}
+.r.big b{font-size:1.05rem}
+.cek{margin-top:12px;font-size:.85rem;overflow-wrap:anywhere}
+.cek.warn{color:var(--err)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;display:flex;align-items:center;gap:7px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";border-left:9px solid var(--ink);border-top:6px solid transparent;border-bottom:6px solid transparent;transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.lst{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;background:var(--field)}
+.lst div{display:flex;align-items:center;gap:8px;padding:4px 10px;border-bottom:1px solid var(--line)}
+.lst div:last-child{border-bottom:0}
+.lst .n{color:var(--mute);min-width:3.2em}
+.lst .v{flex:1;overflow-wrap:anywhere}
+.x{width:auto;padding:0 10px;line-height:1.6;font-weight:400;background:transparent;color:var(--err);border:1px solid var(--line);border-radius:8px}
+#btn{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;font-size:1.15rem;font-weight:700;
+background:linear-gradient(180deg,#ff3a3a,var(--acc2));box-shadow:0 6px 22px var(--glow),0 1px 0 rgba(255,255,255,.35) inset;border:1px solid rgba(255,255,255,.18)}
+#btn::before{content:"";width:30px;height:30px;background:#fff;-webkit-mask:var(--i-pdf) center/contain no-repeat;mask:var(--i-pdf) center/contain no-repeat}
+#btn::after{content:"";width:10px;height:10px;border-right:3px solid #fff;border-top:3px solid #fff;transform:rotate(45deg);margin-left:2px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+#status{text-align:center;justify-content:center}
+.promo{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 6px;font-style:italic;font-weight:700;text-align:center}
+.promo::before{content:"";width:44px;height:44px;flex:none;background:var(--ink);-webkit-mask:var(--i-clock) center/contain no-repeat;mask:var(--i-clock) center/contain no-repeat}
+.promo div{line-height:1.2;font-size:1.05rem}
+.promo em{color:var(--acc);font-style:italic;text-shadow:0 0 14px var(--glow)}
+.promo small{display:block;font-size:.82rem;font-weight:700}
+.credit{margin-top:14px;text-align:center;font-size:.75rem;color:var(--mute)}
+.foot{display:flex;justify-content:center;margin-top:12px}
+.tema{width:auto;padding:6px 14px;font-size:.75rem;font-weight:500;background:transparent;color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+
+.rumus-acts{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.rumus-acts .sec{padding:9px 14px}
+.rumus-acts .sec:disabled{opacity:.35}
+
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.ov[hidden]{display:none}
+.dlg{width:100%;max-width:420px;background:linear-gradient(160deg,var(--card2),var(--card) 55%);border:1.5px solid var(--acc2);border-radius:22px;padding:18px 16px;box-shadow:0 0 30px -4px var(--glow)}
+.dlg h3{margin:0 0 14px;font-size:1.2rem}
+.dlg label{display:block}
+.dlg-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.dlg-acts .sec::before{display:none}
+.dlg-acts button{padding:12px}
+
+#berasBtn{width:auto;display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 16px;font-size:.85rem;font-weight:700;letter-spacing:.3px;
+background:linear-gradient(180deg,#ff3a3a,var(--acc2));border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 14px var(--glow)}
+#berasBtn::before{content:"";width:18px;height:18px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z'/%3E%3C/svg%3E") center/contain no-repeat}
+.qris{max-width:440px;text-align:center;padding:12px}
+.qris img{display:block;width:100%;height:auto;border-radius:14px;background:#fff}
+.qris p{margin:12px 6px 4px;font-size:.8rem;color:var(--mute);font-style:italic;line-height:1.4}
+.qris .sec{margin-top:10px;padding:10px}
+.qris .sec::before{display:none}
+@media (max-width:380px){.hero .team{width:92px;height:98px}.row{gap:8px}}
+.i-barcode{--ic:var(--i-barcode)}.i-list{--ic:var(--i-list)}.i-play{--ic:var(--i-play)}.i-wrench{--ic:var(--i-wrench)}.i-file{--ic:var(--i-file)}.i-gear{--ic:var(--i-gear)}.i-box{--ic:var(--i-box)}.i-pencil{--ic:var(--i-pencil)}.i-stack{--ic:var(--i-stack)}.i-link{--ic:var(--i-link)}.i-cross{--ic:var(--i-cross)}.i-eye{--ic:var(--i-eye)}.i-down{--ic:var(--i-down)}.i-qr{--ic:var(--i-qr)}.i-pdf{--ic:var(--i-pdf)}.i-clock{--ic:var(--i-clock)}
+</style>
+<style>html{-webkit-tap-highlight-color:transparent}button,a,input,select,label,summary,[role=button],[onclick]{touch-action:manipulation}</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <img class="team" src="team.png" alt="" onerror="this.style.display='none'">
+  <span class="sep"></span>
+  <div class="brand">
+    <h2>Ransel <span>Kerjaku</span></h2>
+    <p>Kerja Lebih Mudah, Lebih Profesional</p>
+  </div>
+</header>
+
+<div class="card">
+  <div class="card-h">
+    <div class="logo"><i></i></div>
+    <div>
+      <h1>QR ANJAY GAMPANG</h1>
+      <button type="button" id="berasBtn">BERAS UNTUK EDWAR</button>
+    </div>
+  </div>
+
+  <div class="f" id="rumusBox"><label class="ic i-stack" for="rumus">Rumus</label>
+    <select id="rumus"></select>
+    <div class="rumus-acts">
+      <button type="button" class="sec i-stack" id="rumusBaru">Tambah rumus baru</button>
+      <button type="button" class="sec i-cross" id="rumusHapus">Hapus</button>
+    </div>
+    <div class="hint i" id="rumusInfo">Pilih rumus untuk menentukan isi QR.</div>
+  </div>
+
+  <div class="f" id="boxAwal" hidden><label class="ic i-barcode" for="awal">Kode awal</label>
+    <input id="awal" value="S241x" autocomplete="off" autocapitalize="off"></div>
+
+  <div class="f"><label class="ic i-list" for="mode">Sumber nomor seri</label>
+    <select id="mode">
+      <option value="range">Rentang nomor (dari – sampai)</option>
+      <option value="file">Upload file SN (Excel / PDF)</option>
+    </select></div>
+
+  <div id="modeRange">
+    <div class="row">
+      <div class="f"><label class="ic i-play" for="dari">No seri dari</label>
+        <input id="dari" value="0150000064844670" inputmode="numeric" autocomplete="off"></div>
+      <div class="f"><label class="ic i-play" for="sampai">No seri sampai</label>
+        <input id="sampai" value="0150000064844699" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <div class="hint i" style="margin:-4px 0 12px">Angka ini digunakan tetap dipisahkan, sesuai rentang “No seri dari – No seri sampai”. Angka nol di depan tetap dipertahankan.</div>
+  </div>
+
+  <div id="modeFile" hidden>
+    <div class="f"><label class="ic i-file" for="fileSn">File SN</label>
+      <input id="fileSn" type="file" accept=".xlsx,.xls,.csv,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+      <div class="hint i">Excel (.xlsx, .xls, .csv) atau PDF berisi teks. Semua nomor seri di file dibaca otomatis, lalu tiap SN digabung: Kode awal + SN + Kode akhir.</div>
+      <div id="fileInfo" class="hint" aria-live="polite"></div></div>
+  </div>
+
+  <div class="f" id="boxAkhir" hidden><label class="ic i-wrench" for="akhir">Kode akhir</label>
+    <input id="akhir" value="0000082116082863" autocomplete="off"></div>
+  <div class="row">
+    <div class="f"><label class="ic i-file" for="ukuran">Ukuran halaman</label>
+      <select id="ukuran">
+        <option value="a4">A4</option>
+        <option value="a5">A5</option>
+        <option value="a6">A6</option>
+        <option value="label">Label 60 × 70 mm</option>
+      </select></div>
+    <div class="f"><label class="ic i-gear" for="ecc">Ketahanan QR</label>
+      <select id="ecc">
+        <option value="L">Rendah (L)</option>
+        <option value="M" selected>Sedang (M)</option>
+        <option value="Q">Tinggi (Q)</option>
+        <option value="H">Sangat tinggi (H)</option>
+      </select></div>
+  </div>
+  <div class="row">
+    <div class="f"><label class="ic i-pdf" for="perFile">Maks QR per file PDF</label>
+      <input id="perFile" value="500" inputmode="numeric" autocomplete="off">
+      <div class="hint">Jika lebih banyak, PDF dipecah otomatis (maks 5000).</div></div>
+    <div class="f"><label class="ic i-box" for="zipMode">Jika lebih dari 1 file</label>
+      <select id="zipMode">
+        <option value="zip">Satu file ZIP</option>
+        <option value="sep">Unduh satu per satu</option>
+      </select></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="tampilTeks" checked> Cetak teks kode di bawah QR</label>
+  <div class="f" style="margin-bottom:0"><label class="ic i-pencil" for="namaFile">Nama file (opsional)</label>
+    <input id="namaFile" placeholder="Scan Kerja" autocomplete="off" maxlength="100">
+    <div class="hint i">Kosongkan nama file jika tidak ingin memberi nama khusus. Ekstensi ditambahkan otomatis. Pengaturan tersimpan di perangkat ini.</div></div>
+  <div id="error" class="err" role="alert" hidden></div>
+</div>
+
+<div class="card" id="pvCard" hidden>
+  <div class="pv">
+    <div id="qr" aria-label="Pratinjau QR pertama"></div>
+    <span class="sep"></span>
+    <div class="txt">
+      <div class="r big"><span class="ico i-stack"></span><div><small>Jumlah QR</small><b><span id="jumlah"></span> halaman<span id="bagian"></span></b></div></div>
+      <div class="r"><span class="ico i-link"></span><div><small>Preview</small><b id="pertama"></b></div></div>
+      <div class="r"><span class="ico i-cross"></span><div><small>Terakhir</small><b id="terakhir"></b></div></div>
+    </div>
+  </div>
+  <div id="cek" class="cek" hidden></div>
+  <div class="acts">
+    <button type="button" class="sec i-eye" id="salin">Salin Daftar</button>
+    <button type="button" class="sec i-down" id="xlsx">Unduh Excel</button>
+    <button type="button" class="sec i-down" id="csv">Unduh CSV</button>
+  </div>
+  <details>
+    <summary id="lstJudul">Daftar SN</summary>
+    <div id="lst" class="lst"></div>
+    <div id="lstNote" class="hint"></div>
+  </details>
+</div>
+
+<button id="btn">Buat &amp; Simpan PDF</button>
+<div class="bar" id="bar"><i id="fill"></i></div>
+<div id="status" class="hint" aria-live="polite"></div>
+
+<div class="promo"><div><i style="font-weight:800;font-size:1.25rem">Buat <em>1 Milyar</em> QR</i><small>Dalam Waktu Kurang Dari <em>1 Menit</em></small></div></div>
+<div class="credit">© Ransel Kerjaku • D2C Cluster New Cianjur<br>Dibuat oleh Muhammad Edwar Taufiq Hidayat</div>
+</main>
+<div class="ov" id="qrisOv" hidden>
+  <div class="dlg qris" role="dialog" aria-modal="true" aria-label="QRIS untuk Edwar">
+    <img src="qris.jpg" loading="lazy" decoding="async" alt="QRIS untuk Edwar">
+    <p>Berapapun yang kamu kasih, akan dilipat gandakan oleh sang maha kasih</p>
+    <button type="button" class="sec" id="qrisTutup">Tutup</button>
+  </div>
+</div>
+<div class="ov" id="rmOv" hidden>
+  <form class="dlg" id="rmForm" role="dialog" aria-modal="true" aria-labelledby="rmJudul" autocomplete="off">
+    <h3 id="rmJudul">Tambah rumus baru</h3>
+    <div class="f"><label for="rmNama">Nama rumus</label>
+      <input id="rmNama" placeholder="mis. VOUCHER" maxlength="40"></div>
+    <div class="f"><label for="rmAwal">Kode awal</label>
+      <input id="rmAwal" autocapitalize="off"></div>
+    <div class="f"><label for="rmAkhir">Kode akhir</label>
+      <input id="rmAkhir"></div>
+    <div id="rmErr" class="err" role="alert" hidden></div>
+    <div class="dlg-acts">
+      <button type="button" class="sec" id="rmBatal">Batal</button>
+      <button type="submit" id="rmOk">Simpan</button>
+    </div>
+  </form>
+</div>
+
+<script>
+(function(){
+var MAX = 20000;
+var $ = function(id){return document.getElementById(id)};
+function isVF(){var r=$('rumus'),o=r&&r.options[r.selectedIndex];return !!(o&&o.getAttribute('data-vf')==='1');}
+var SIZES = {a4:[210,297], a5:[148,210], a6:[105,148], label:[60,70]};
+var fileSN = [], fileBusy = false, dupCount = 0, dupEx = [];
+var XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+var PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var JSZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+
+/* ---------- penyimpanan pengaturan ---------- */
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(_){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(_){} }
+var SAVED = ['awal','akhir','ukuran','ecc','perFile','zipMode'];
+function loadSettings(){
+  SAVED.forEach(function(id){ var v = lsGet('qag_'+id); if(v !== null) $(id).value = v; });
+  var t = lsGet('qag_tampilTeks'); if(t !== null) $('tampilTeks').checked = (t === '1');
+}
+function saveSettings(){
+  SAVED.forEach(function(id){ lsSet('qag_'+id, $(id).value); });
+  lsSet('qag_tampilTeks', $('tampilTeks').checked ? '1' : '0');
+}
+loadSettings();
+
+/* ---------- util ---------- */
+function loadScript(src){
+  return new Promise(function(res, rej){
+    var s = document.createElement('script');
+    s.crossOrigin = 'anonymous'; s.src = src; s.onload = res;
+    s.onerror = function(){ rej(new Error('Butuh internet untuk memuat pustaka ini (cukup sekali, setelah itu bisa offline)')); };
+    document.head.appendChild(s);
+  });
+}
+function tick(){ return new Promise(function(r){setTimeout(r,0)}); }
+function padNum(n, w){ var s = n.toString(); while(s.length < w) s = '0' + s; return s; }
+function safeName(s){ return String(s).replace(/\.(pdf|zip|xlsx|csv)$/i,'').replace(/[\\\/:*?"<>|\x00-\x1f]/g,'-').replace(/\s+/g,' ').trim(); }
+function perFile(){ var v = parseInt($('perFile').value, 10); if(!(v >= 1)) v = 500; return Math.min(v, 5000); }
+
+function dlAnchor(blob, name){
+  var u = URL.createObjectURL(blob), el = document.createElement('a');
+  el.href = u; el.download = name; document.body.appendChild(el); el.click(); el.remove();
+  setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+}
+async function saveBlob(blob, name){
+  var dl = null;
+  try{ dl = (window.claude && claude.use) ? await claude.use('downloads') : null; }catch(_){ dl = null; }
+  if(dl) await dl.save({filename:name, data:blob});
+  else dlAnchor(blob, name);
+}
+
+/* ---------- baca file SN (Excel / PDF) ---------- */
+function tokens(text, st){
+  var t = String(text == null ? '' : text).trim();
+  if(!t) return [];
+  if(/^\d(\.\d+)?e\+\d+$/i.test(t)){ st.sci++; return []; }
+  var m = t.replace(/[\s-]/g, '').match(/\d{8,}/g);
+  return m || [];
+}
+async function readExcel(buf, st){
+  if(!window.XLSX) await loadScript(XLSX_URL);
+  var wb = XLSX.read(buf, {type:'array', cellDates:false});
+  var out = [];
+  wb.SheetNames.forEach(function(nm){
+    var rows = XLSX.utils.sheet_to_json(wb.Sheets[nm], {header:1, raw:false, defval:''});
+    rows.forEach(function(r){ r.forEach(function(c){ out.push.apply(out, tokens(c, st)); }); });
+  });
+  return out;
+}
+async function readPdf(buf, st){
+  if(!window.pdfjsLib) await loadScript(PDFJS_URL);
+  var worker = PDFJS_WORKER;
+  try{
+    var r = await fetch(PDFJS_WORKER);
+    if(r.ok) worker = URL.createObjectURL(new Blob([await r.text()], {type:'text/javascript'}));
+  }catch(_){}
+  pdfjsLib.GlobalWorkerOptions.workerSrc = worker;
+  var pdf = await pdfjsLib.getDocument({data:new Uint8Array(buf)}).promise;
+  var out = [];
+  for(var p = 1; p <= pdf.numPages; p++){
+    $('fileInfo').textContent = 'Membaca halaman PDF ' + p + ' dari ' + pdf.numPages + '…';
+    var page = await pdf.getPage(p), tc = await page.getTextContent();
+    tc.items.forEach(function(it){ out.push.apply(out, tokens(it.str, st)); });
+    if(p % 10 === 0) await tick();
+  }
+  return out;
+}
+async function loadFile(file){
+  var info = $('fileInfo');
+  fileSN = []; dupCount = 0; dupEx = []; fileBusy = true;
+  if(!file){ fileBusy = false; info.textContent = ''; preview(); return; }
+  info.textContent = 'Membaca ' + file.name + '…';
+  var st = {sci:0};
+  try{
+    var buf = await file.arrayBuffer();
+    var isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    var all = isPdf ? await readPdf(buf, st) : await readExcel(buf, st);
+    if(!all.length){
+      var msg = isPdf ? 'Tidak ada nomor seri terbaca. Jika PDF berupa hasil scan/gambar, belum bisa dibaca; gunakan PDF berisi teks atau Excel.' : 'Tidak ada nomor seri (angka minimal 8 digit) di file ini.';
+      if(st.sci) msg += ' ' + st.sci + ' sel tampil sebagai notasi ilmiah (mis. 1.5E+15); ubah kolom SN ke format Teks di Excel.';
+      info.textContent = msg; fileBusy = false; preview(); return;
+    }
+    var cnt = {}, best = 0, bestN = 0;
+    all.forEach(function(x){ cnt[x.length] = (cnt[x.length]||0) + 1; });
+    Object.keys(cnt).forEach(function(k){
+      if(cnt[k] > bestN || (cnt[k] === bestN && +k > best)){ best = +k; bestN = cnt[k]; }
+    });
+    var seen = {}, uniq = [];
+    all.forEach(function(x){
+      if(x.length !== best) return;
+      if(seen[x]){ dupCount++; if(dupEx.length < 3 && dupEx.indexOf(x) < 0) dupEx.push(x); return; }
+      seen[x] = 1; uniq.push(x);
+    });
+    fileSN = uniq;
+    var other = all.length - bestN;
+    info.textContent = 'Terbaca ' + uniq.length + ' SN (' + best + ' digit)' +
+      (other ? ', ' + other + ' angka dengan panjang lain diabaikan' : '') + '.' +
+      (st.sci ? ' Peringatan: ' + st.sci + ' sel berformat notasi ilmiah dilewati.' : '');
+  }catch(err){
+    info.textContent = 'Gagal membaca file: ' + (err && err.message || err);
+  }
+  fileBusy = false;
+  preview();
+}
+
+/* ---------- bangun daftar ---------- */
+function build(){
+  var awal = $('awal').value.trim(), akhir = $('akhir').value.trim();
+  if(!awal && !isVF()) return {err:'Kode awal wajib diisi.'};
+  if(!akhir && !isVF()) return {err:'Kode akhir wajib diisi.'};
+  var sns = [];
+  if($('mode').value === 'file'){
+    if(fileBusy) return {err:'Sedang membaca file…'};
+    if(!fileSN.length) return {err:'Upload file SN (Excel atau PDF) yang berisi nomor seri.'};
+    if(fileSN.length > MAX) return {err:'Maksimal ' + MAX + ' QR sekaligus, file berisi ' + fileSN.length + ' SN. Pecah file menjadi beberapa bagian.'};
+    sns = fileSN.slice();
+  }else{
+    var d = $('dari').value.trim(), s = $('sampai').value.trim();
+    if(!/^\d+$/.test(d) || !/^\d+$/.test(s)) return {err:'No seri dari dan sampai harus berupa angka.'};
+    var a = BigInt(d), b = BigInt(s);
+    if(b < a) return {err:'No seri sampai harus lebih besar atau sama dengan No seri dari.'};
+    if(b - a + 1n > BigInt(MAX)) return {err:'Maksimal ' + MAX + ' QR sekaligus. Perkecil rentang nomor seri.'};
+    var w = d.length;
+    for(var i = a; i <= b; i++) sns.push(padNum(i, w));
+  }
+  return {sns:sns, list:sns.map(function(sn){ return awal + sn + akhir; })};
+}
+
+function loadLib(u){loadLib.c=loadLib.c||{};return loadLib.c[u]||(loadLib.c[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.crossOrigin='anonymous';s.src=u;s.onload=ok;s.onerror=()=>{delete loadLib.c[u];no(new Error('Butuh internet untuk memuat pustaka ini (cukup sekali, setelah itu bisa offline)'))};document.head.appendChild(s)}))}
+const QRU="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js",PDFU="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+const ensureQR=()=>window.qrcode?Promise.resolve():loadLib(QRU);
+const ensureJsPDF=()=>window.jspdf?Promise.resolve():loadLib(PDFU);
+function makeQR(text){
+  var q = qrcode(0, $('ecc').value);
+  q.addData(text, 'Byte'); q.make();
+  return q;
+}
+
+/* ---------- cek duplikat & SN lompat ---------- */
+function analyze(sns){
+  var cek = $('cek'), out = [], warn = false;
+  if(dupCount){
+    out.push(dupCount + ' duplikat dibuang' + (dupEx.length ? ' (mis. ' + dupEx.join(', ') + ')' : '') + '.');
+    warn = true;
+  }
+  var w = sns[0].length;
+  var nums = sns.map(function(s){ return BigInt(s); }).sort(function(x, y){ return x < y ? -1 : x > y ? 1 : 0; });
+  var miss = 0n, ranges = [], big = 0;
+  for(var i = 1; i < nums.length; i++){
+    var gap = nums[i] - nums[i-1] - 1n;
+    if(gap <= 0n) continue;
+    if(gap > 1000n){ big++; continue; }
+    miss += gap;
+    var from = padNum(nums[i-1] + 1n, w);
+    ranges.push(gap === 1n ? from : from + ' – ' + padNum(nums[i] - 1n, w));
+  }
+  if(!ranges.length && !big){
+    out.push('Urutan lengkap, tidak ada nomor yang lompat.');
+  }else{
+    if(ranges.length){
+      out.push(miss + ' nomor lompat di ' + ranges.length + ' tempat: ' + ranges.slice(0, 4).join(', ') + (ranges.length > 4 ? ' …' : '') + '.');
+      warn = true;
+    }
+    if(big) out.push(big + ' celah besar (lebih dari 1000 nomor) dianggap blok SN terpisah.');
+  }
+  cek.textContent = out.join(' ');
+  cek.className = 'cek' + (warn ? ' warn' : '');
+  cek.hidden = false;
+}
+
+/* ---------- daftar SN ---------- */
+function renderList(sns, edit){
+  var N = Math.min(sns.length, 300), h = [];
+  for(var i = 0; i < N; i++){
+    h.push('<div><span class="n">' + (i+1) + '</span><span class="v">' + sns[i] + '</span>' +
+      (edit ? '<button type="button" class="x" data-i="' + i + '" aria-label="Hapus ' + sns[i] + '">×</button>' : '') + '</div>');
+  }
+  $('lst').innerHTML = h.join('');
+  $('lstJudul').textContent = 'Daftar SN (' + sns.length + ')';
+  $('lstNote').textContent = sns.length > N
+    ? 'Menampilkan ' + N + ' pertama; Salin dan Unduh tetap memuat semua.'
+    : (edit ? 'Tekan × untuk menghapus SN dari daftar.' : '');
+}
+$('lst').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('button[data-i]') : null;
+  if(!b) return;
+  fileSN.splice(+b.getAttribute('data-i'), 1);
+  preview();
+});
+
+function preview(){
+  var r = build(), e = $('error');
+  if(r.err){ e.textContent = r.err; e.hidden = false; $('pvCard').hidden = true; return null; }
+  e.hidden = true;
+  var L = r.list, pf = perFile(), parts = Math.ceil(L.length / pf);
+  $('jumlah').textContent = L.length;
+  $('bagian').textContent = parts > 1 ? ' → dipecah jadi ' + parts + ' file PDF' : '';
+  $('pertama').textContent = L[0];
+  $('terakhir').textContent = L[L.length-1];
+  var first = L[0];
+  function drawQR(){ $('qr').innerHTML = makeQR(first).createSvgTag({cellSize:4, margin:0, scalable:true}); }
+  if(window.qrcode) drawQR(); else ensureQR().then(drawQR).catch(function(){});
+  var isFile = $('mode').value === 'file';
+  if(isFile) analyze(r.sns); else $('cek').hidden = true;
+  renderList(r.sns, isFile);
+  $('pvCard').hidden = false;
+  return r;
+}
+
+['awal','dari','sampai','akhir','ecc','perFile'].forEach(function(id){
+  $(id).addEventListener('input', preview);
+});
+SAVED.concat(['tampilTeks']).forEach(function(id){
+  $(id).addEventListener('input', saveSettings);
+  $(id).addEventListener('change', saveSettings);
+});
+$('mode').addEventListener('change', function(){
+  var f = this.value === 'file';
+  $('modeRange').hidden = f; $('modeFile').hidden = !f;
+  preview();
+});
+$('fileSn').addEventListener('change', function(){ loadFile(this.files[0]); });
+preview();
+
+/* ---------- PDF ---------- */
+async function makePdf(list, base, total){
+  await ensureJsPDF();
+  var key = $('ukuran').value, sz = SIZES[key];
+  var doc = new jspdf.jsPDF({unit:'mm', format:sz, orientation:'portrait'});
+  var W = sz[0], H = sz[1], withText = $('tampilTeks').checked;
+  var qrSize = Math.min(W, H) * 0.7;
+  var x0 = (W - qrSize)/2;
+  var y0 = withText ? (H - qrSize)/2 - qrSize*0.06 : (H - qrSize)/2;
+  doc.setFont('courier','normal');
+  for(var i = 0; i < list.length; i++){
+    if(i > 0) doc.addPage(sz, 'portrait');
+    var q = makeQR(list[i]), n = q.getModuleCount(), c = qrSize / n;
+    doc.setFillColor(0,0,0);
+    for(var r = 0; r < n; r++){
+      for(var col = 0; col < n; col++){
+        if(q.isDark(r, col)) doc.rect(x0 + col*c, y0 + r*c, c + 0.02, c + 0.02, 'F');
+      }
+    }
+    if(withText){
+      var fs = 14;
+      doc.setFontSize(fs);
+      var maxW = W * 0.9;
+      while(doc.getTextWidth(list[i]) > maxW && fs > 4){ fs -= 0.5; doc.setFontSize(fs); }
+      doc.setTextColor(0,0,0);
+      doc.text(list[i], W/2, y0 + qrSize + qrSize*0.09, {align:'center'});
+    }
+    if(i % 25 === 0){
+      var done = base + i + 1;
+      $('fill').style.width = Math.round(done/total*100) + '%';
+      $('status').textContent = 'Membuat halaman ' + done + ' dari ' + total + '…';
+      await tick();
+    }
+  }
+  return doc.output('blob');
+}
+
+function baseName(S){
+  var custom = safeName($('namaFile').value);
+  return custom || ('qr-' + S[0] + '_sd_' + S[S.length-1]);
+}
+
+$('btn').addEventListener('click', async function(){
+  try{ await ensureQR(); await ensureJsPDF(); }catch(e){ alert('Butuh internet untuk memuat pustaka ini (cukup sekali, setelah itu bisa offline)'); return; }
+  var r = preview();
+  if(!r) return;
+  var L = r.list, S = r.sns, pf = perFile(), parts = Math.ceil(L.length / pf);
+  var btn = $('btn');
+  btn.disabled = true;
+  $('bar').style.display = 'block'; $('fill').style.width = '0';
+  try{
+    var custom = safeName($('namaFile').value), files = [];
+    var pw = String(parts).length;
+    for(var p = 0; p < parts; p++){
+      var a = p * pf, subL = L.slice(a, a + pf), subS = S.slice(a, a + pf);
+      var blob = await makePdf(subL, a, L.length);
+      var name;
+      if(custom) name = custom + (parts > 1 ? '-bagian-' + padNum(p+1, pw) : '') + '.pdf';
+      else name = 'qr-' + (parts > 1 ? padNum(p+1, pw) + '-' : '') + subS[0] + '_sd_' + subS[subS.length-1] + '.pdf';
+      if(name.length > 120) name = 'qr-kode' + (parts > 1 ? '-' + padNum(p+1, pw) : '') + '.pdf';
+      files.push({name:name, blob:blob});
+    }
+    $('fill').style.width = '100%';
+    if(parts === 1){
+      $('status').textContent = 'PDF siap. Menyimpan…';
+      await saveBlob(files[0].blob, files[0].name);
+      $('status').textContent = 'Tersimpan: ' + L.length + ' halaman.';
+    }else if($('zipMode').value === 'zip'){
+      $('status').textContent = 'Membuat file ZIP…';
+      if(!window.JSZip) await loadScript(JSZIP_URL);
+      var zip = new JSZip();
+      files.forEach(function(f){ zip.file(f.name, f.blob); });
+      var zb = await zip.generateAsync({type:'blob', compression:'DEFLATE', compressionOptions:{level:6}});
+      var zn = baseName(S) + '.zip';
+      if(zn.length > 120) zn = 'qr-kode.zip';
+      await saveBlob(zb, zn);
+      $('status').textContent = 'Tersimpan: ' + L.length + ' QR dalam ' + parts + ' file PDF (ZIP).';
+    }else{
+      for(var k = 0; k < files.length; k++){
+        $('status').textContent = 'Menyimpan file ' + (k+1) + ' dari ' + files.length + '…';
+        await saveBlob(files[k].blob, files[k].name);
+        await new Promise(function(res){ setTimeout(res, 500); });
+      }
+      $('status').textContent = 'Tersimpan: ' + L.length + ' QR dalam ' + parts + ' file PDF.';
+    }
+  }catch(err){
+    $('status').textContent = err && err.code === 'declined' ? 'Penyimpanan dibatalkan.' : 'Terjadi kesalahan: ' + (err && err.message || err);
+  }finally{
+    btn.disabled = false;
+    setTimeout(function(){ $('bar').style.display = 'none'; }, 800);
+  }
+});
+
+/* ---------- salin & ekspor daftar ---------- */
+function rowsOf(r){
+  var awal = $('awal').value.trim(), akhir = $('akhir').value.trim();
+  var rows = [['No','Kode awal','Nomor seri','Kode akhir','Isi QR']];
+  r.sns.forEach(function(s, i){ rows.push([i+1, awal, s, akhir, awal + s + akhir]); });
+  return rows;
+}
+
+$('salin').addEventListener('click', async function(){
+  var r = preview(); if(!r) return;
+  var text = r.list.join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(_){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(__){}
+    ta.remove();
+  }
+  $('status').textContent = 'Disalin: ' + r.list.length + ' baris (isi QR lengkap).';
+});
+
+$('xlsx').addEventListener('click', async function(){
+  var r = preview(); if(!r) return;
+  try{
+    $('status').textContent = 'Membuat file Excel…';
+    if(!window.XLSX) await loadScript(XLSX_URL);
+    var ws = XLSX.utils.aoa_to_sheet(rowsOf(r));
+    ws['!cols'] = [{wch:6},{wch:12},{wch:22},{wch:20},{wch:48}];
+    var wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Daftar QR');
+    var out = XLSX.write(wb, {bookType:'xlsx', type:'array'});
+    var name = 'daftar-' + baseName(r.sns) + '.xlsx';
+    await saveBlob(new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), name);
+    $('status').textContent = 'Excel tersimpan: ' + r.sns.length + ' baris.';
+  }catch(err){
+    $('status').textContent = err && err.code === 'declined' ? 'Penyimpanan dibatalkan.' : 'Gagal membuat Excel: ' + (err && err.message || err);
+  }
+});
+
+$('csv').addEventListener('click', async function(){
+  var r = preview(); if(!r) return;
+  try{
+    var text = '\ufeff' + rowsOf(r).map(function(row){
+      return row.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\r\n');
+    var name = 'daftar-' + baseName(r.sns) + '.csv';
+    await saveBlob(new Blob([text], {type:'text/csv;charset=utf-8'}), name);
+    $('status').textContent = 'CSV tersimpan: ' + r.sns.length + ' baris.';
+  }catch(err){
+    $('status').textContent = err && err.code === 'declined' ? 'Penyimpanan dibatalkan.' : 'Gagal membuat CSV: ' + (err && err.message || err);
+  }
+});
+})();
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function lsGet(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(_){}}
+var BAWAAN=[
+  {n:'KARTU PERDANA',a:'S241x',b:'0000082116082863',locked:true},
+  {n:'VF',a:'',b:'',locked:true,vf:true}
+];
+var custom=[];
+try{var r=JSON.parse(lsGet('qag_rumus')||'[]'); if(Array.isArray(r)) custom=r.filter(function(x){return x&&x.n&&x.a&&x.b});}catch(_){}
+function all(){return BAWAAN.concat(custom)}
+function save(){lsSet('qag_rumus',JSON.stringify(custom))}
+function info(t){$('rumusInfo').textContent=t}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function fire(el){el.dispatchEvent(new Event('input',{bubbles:true}))}
+function render(idx){
+  $('rumus').innerHTML=all().map(function(x,i){
+    return '<option value="'+i+'"'+(x.vf?' data-vf="1"':'')+'>'+esc(x.vf?x.n+' (tanpa rumus)':x.n)+'</option>';
+  }).join('');
+  $('rumus').value=String(idx);
+  $('rumusHapus').disabled=!!all()[idx].locked;
+}
+function pakai(idx,pesan){
+  var x=all()[idx]; if(!x) return;
+  render(idx);
+  $('awal').value=x.a; $('akhir').value=x.b;
+  fire($('awal')); fire($('akhir'));
+  lsSet('qag_rumusAktif',x.n);
+  info(pesan||(x.vf?'VF dipakai: isi QR hanya nomor seri, tanpa kode awal dan kode akhir.':'Rumus "'+x.n+'" dipakai.'));
+}
+$('rumus').addEventListener('change',function(){pakai(+this.value)});
+
+/* popup tambah rumus */
+function bukaModal(){
+  $('rmNama').value=''; $('rmAwal').value=''; $('rmAkhir').value=''; $('rmErr').hidden=true;
+  $('rmOv').hidden=false; $('rmNama').focus();
+}
+function tutupModal(){$('rmOv').hidden=true}
+$('rumusBaru').addEventListener('click',bukaModal);
+$('rmBatal').addEventListener('click',tutupModal);
+$('rmOv').addEventListener('click',function(e){if(e.target===this)tutupModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('rmOv').hidden)tutupModal()});
+$('rmForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=$('rmNama').value.trim(), a=$('rmAwal').value.trim(), b=$('rmAkhir').value.trim(), er=$('rmErr');
+  var msg='';
+  if(!n) msg='Nama rumus wajib diisi.';
+  else if(!a) msg='Kode awal wajib diisi.';
+  else if(!b) msg='Kode akhir wajib diisi.';
+  else if(all().some(function(x){return x.n.toLowerCase()===n.toLowerCase()})) msg='Nama rumus sudah ada. Pakai nama lain.';
+  if(msg){er.textContent=msg; er.hidden=false; return;}
+  custom.push({n:n,a:a,b:b}); save(); tutupModal();
+  pakai(all().length-1,'Rumus "'+n+'" tersimpan dan dipakai.');
+});
+$('rumusHapus').addEventListener('click',function(){
+  var i=+$('rumus').value, x=all()[i];
+  if(!x||x.locked) return;
+  if(!confirm('Hapus rumus "'+x.n+'"?')) return;
+  custom.splice(i-BAWAAN.length,1); save();
+  pakai(0,'Rumus "'+x.n+'" dihapus. Kembali ke KARTU PERDANA.');
+});
+
+/* rumus aktif saat dibuka */
+var aktif=lsGet('qag_rumusAktif'), idx=0;
+all().forEach(function(x,i){if(x.n===aktif) idx=i;});
+pakai(idx,'Pilih rumus untuk menentukan isi QR.');
+})();
+</script>
+<script>
+(function(){
+var ov=document.getElementById('qrisOv');
+function buka(){ov.hidden=false}
+function tutup(){ov.hidden=true}
+document.getElementById('berasBtn').addEventListener('click',buka);
+document.getElementById('qrisTutup').addEventListener('click',tutup);
+ov.addEventListener('click',function(e){if(e.target===ov)tutup()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)tutup()});
+})();
+</script>
+
+</body>
+</html>
