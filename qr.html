@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(sessionStorage.getItem("qrOk")==="1")document.documentElement.classList.add("buka")}catch(e){}</script>
 <title>QR ANJAY GAMPANG</title>
 <meta name="theme-color" content="#050506">
 <link rel="icon" href="icon-192.png">
@@ -73,6 +74,41 @@ button:disabled{opacity:.5;cursor:default}
 .r b{font-weight:600;font-size:.82rem;line-height:1.25}
 .r.big b{font-size:1.05rem}
 .basi{opacity:.45;transition:opacity .15s}
+html:not(.buka) body>*:not(#kunciOv):not(script){display:none!important}
+html.buka #kunciOv{display:none}
+#kunciOv{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 55% at 50% 0%,rgba(255,30,30,.12),transparent 65%),#050506;overflow:auto}
+.kc{position:relative;width:100%;max-width:400px;margin:auto;padding:24px 18px 20px;text-align:center;overflow:hidden;contain:content;border-radius:28px;border:2px solid #ff2a2a;
+background:linear-gradient(225deg,rgba(255,255,255,.06) 0 22%,transparent 22%) right top/48% 40% no-repeat,linear-gradient(225deg,transparent 0 24%,rgba(255,31,31,.7) 24% 26%,transparent 26%) right top/48% 40% no-repeat,linear-gradient(165deg,#0d0d10,#040405 60%);
+box-shadow:0 0 0 1px rgba(255,80,80,.25),0 0 16px rgba(255,30,30,.5),inset 0 0 20px rgba(255,30,30,.12)}
+.kc::before,.kc::after{content:"";position:absolute;pointer-events:none}
+.kc::before{left:0;top:0;width:58%;height:34%;background:linear-gradient(135deg,rgba(255,255,255,.07) 0 20%,transparent 20% 24%,#ff1f1f 24% 30%,transparent 30% 33%,rgba(255,31,31,.55) 33% 35%,transparent 35%)}
+.kc::after{right:0;bottom:0;width:36%;height:26%;background:linear-gradient(315deg,#ff1f1f 0 9%,transparent 9% 15%,rgba(255,31,31,.6) 15% 19%,transparent 19%)}
+.kc>*{position:relative;z-index:1}
+.kLogo{width:76px;height:76px;margin:0 auto 14px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(145deg,#ff5050,#d50f0f 55%,#9e0707);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 16px rgba(255,20,20,.5),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 14px rgba(0,0,0,.25)}
+#kunciOv h1{margin:0;font-size:clamp(1.3rem,6.4vw,1.65rem);font-style:italic;font-weight:800;line-height:1.15;color:#fff;letter-spacing:-.2px}
+#kunciOv h1 b{color:#ff2a2a;font-weight:800}
+.kGaris{display:block;width:96px;height:2px;margin:10px auto 12px;background:linear-gradient(90deg,transparent,#ff2a2a,transparent)}
+.ks{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:#c8c8cf;font-style:italic;font-size:.92rem;line-height:1.3}
+.ks::before,.ks::after{content:"";flex:1 1 10px;min-width:8px;height:2px;background:linear-gradient(90deg,transparent,#ff2a2a)}
+.ks::after{background:linear-gradient(270deg,transparent,#ff2a2a)}
+.ks span{flex:0 1 auto}
+.kw{display:flex;align-items:center;margin:0 0 6px;min-height:58px;border:1.5px solid #34343b;border-radius:16px;background:linear-gradient(180deg,#131316,#09090b)}
+.kw:focus-within,.kw.salah{border-color:#ff2a2a}
+.kw:focus-within{box-shadow:0 0 10px rgba(255,30,30,.35)}
+.kl{position:relative;display:grid;place-items:center;align-self:stretch;padding:0 14px;color:#d8d8de}
+.kl::after{content:"";position:absolute;right:0;top:25%;bottom:25%;width:1px;background:#3a3a42}
+#kunciOv .kw input{flex:1 1 auto;min-width:0;width:auto;margin:0;padding:15px 6px 15px 14px;text-align:left;background:none;border:0;border-radius:0;box-shadow:none;outline:0;color:#fff;font-size:1.05rem}
+#kunciOv .kw input::placeholder{font-style:italic;color:#8d8d96;opacity:1}
+#kunciMata{flex:none;width:48px;height:48px;min-height:0;margin:0 4px 0 0;padding:0;display:grid;place-items:center;background:none;border:0;box-shadow:none;border-radius:12px;color:#9a9aa3}
+#kunciMata[aria-pressed=true]{color:#ff2a2a}
+#kunciMata[aria-pressed=true] .sl{display:none}
+#kunciErr{min-height:1.3em;margin:8px 0 10px;color:var(--err);font-weight:700;font-size:.88rem;line-height:1.3}
+#kunciBtn{position:relative;width:100%;min-height:58px;padding:0 44px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:999px;color:#fff;font-size:1.3rem;font-weight:800;font-style:italic;
+background:repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0 3px,transparent 3px 8px) 16px calc(100% - 5px)/30px 12px no-repeat,linear-gradient(180deg,#ff4545 0%,#e31414 48%,#9a0606 100%);
+box-shadow:0 0 0 1.5px rgba(255,90,90,.85),0 5px 16px rgba(255,20,20,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -10px 16px rgba(0,0,0,.22)}
+#kunciBtn::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:3px solid rgba(255,255,255,.6);border-top:3px solid rgba(255,255,255,.6);transform:translateY(-50%) rotate(45deg)}
+#kunciBtn:disabled{opacity:.6}
+.kSep{display:block;width:1px;height:30px;background:rgba(255,255,255,.55);transform:skewX(-12deg)}
 .cek{margin-top:12px;font-size:.85rem;overflow-wrap:anywhere}
 .cek.warn{color:var(--err)}
 details{margin-top:12px}
@@ -130,6 +166,23 @@ label.ic::before,.sec::before,.r .ico,.logo i,#btn::before,.promo::before,#beras
 <style>html{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,a,input,select,label,summary,[role=button],[onclick]{touch-action:manipulation}</style>
 </head>
 <body>
+<div id="kunciOv" role="dialog" aria-modal="true" aria-labelledby="kunciJudul">
+  <div class="kc">
+    <div class="kLogo">
+      <svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V9a3 3 0 0 1 3-3h7M32 6h7a3 3 0 0 1 3 3v7M42 32v7a3 3 0 0 1-3 3h-7M16 42H9a3 3 0 0 1-3-3v-7"/><rect x="15" y="15" width="7" height="7" rx="1"/><rect x="26" y="15" width="7" height="7" rx="1"/><rect x="15" y="26" width="7" height="7" rx="1"/><path d="M27 28h2m3 0h1M27 32h1m3 0h3"/></svg>
+    </div>
+    <h1 id="kunciJudul">Pembuat <b>QR</b> terkunci</h1>
+    <span class="kGaris" aria-hidden="true"></span>
+    <p class="ks"><span>Masukkan sandi untuk membuka menu ini.</span></p>
+    <div class="kw">
+      <span class="kl" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="currentColor"/><circle cx="12" cy="15.2" r="1.7" fill="#0a0a0c"/><rect x="11.2" y="15.5" width="1.6" height="3.4" rx=".8" fill="#0a0a0c"/></svg></span>
+      <input type="password" id="kunciIn" placeholder="Sandi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button type="button" id="kunciMata" aria-label="Lihat sandi" aria-pressed="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button>
+    </div>
+    <div id="kunciErr" role="alert" aria-live="polite"></div>
+    <button type="button" id="kunciBtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 8.7-1.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="#fff"/><circle cx="12" cy="15.2" r="1.7" fill="#c40b0b"/><rect x="11.2" y="15.5" width="1.6" height="3.4" rx=".8" fill="#c40b0b"/></svg><span class="kSep"></span><span>Buka</span></button>
+  </div>
+</div>
 <main>
 <header class="hero">
   <img class="team" src="team-mask.webp" alt="" onerror="this.style.display='none'">
@@ -780,5 +833,39 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)
 })();
 </script>
 
+<script>
+(function(){
+  var H='e16782162d546c1021aa62e6ced4db793ffeda8ddbe979e8dfdcd137696e54fd';
+  var root=document.documentElement,inp=document.getElementById('kunciIn'),btn=document.getElementById('kunciBtn'),err=document.getElementById('kunciErr');
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+  async function cek(){
+    var v=inp.value;if(!v||btn.disabled)return;
+    var h;
+    try{h=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))}
+    catch(e){err.textContent='Browser ini tidak bisa memeriksa sandi.';return}
+    if(h===H){
+      try{sessionStorage.setItem('qrOk','1')}catch(e){}
+      inp.value='';err.textContent='';lihat(false);root.classList.add('buka');
+    }else{
+      err.textContent='PASWORD SALAH EUY, SILAHKAN MINTA SANDI KE EDWAR YG MIRIP JEPRI NIKOL';
+      inp.value='';kw.classList.add('salah');btn.disabled=true;setTimeout(function(){btn.disabled=false;inp.focus()},700);
+    }
+  }
+  var mata=document.getElementById('kunciMata'),kw=document.querySelector('#kunciOv .kw');
+  function lihat(on){
+    var a=inp.selectionStart,b=inp.selectionEnd;
+    inp.type=on?'text':'password';
+    mata.setAttribute('aria-pressed',on?'true':'false');
+    mata.setAttribute('aria-label',on?'Sembunyikan sandi':'Lihat sandi');
+    inp.focus();try{inp.setSelectionRange(a,b)}catch(e){}
+  }
+  mata.addEventListener('mousedown',function(e){e.preventDefault()});
+  mata.addEventListener('click',function(){lihat(inp.type==='password')});
+  btn.addEventListener('click',cek);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')cek()});
+  inp.addEventListener('input',function(){err.textContent='';kw.classList.remove('salah')});
+  if(!root.classList.contains('buka'))setTimeout(function(){inp.focus()},150);
+})();
+</script>
 </body>
 </html>
